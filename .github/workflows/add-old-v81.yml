@@ -1,0 +1,22 @@
+name: add-old-v81
+on:
+  push:
+    paths:
+      - '.github/workflows/add-old-v81.yml'
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download v81 and commit to old-versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v81.0 --pattern 'RisingStars-v81.apk' --dir old-versions --clobber
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add old-versions/RisingStars-v81.apk
+          git diff --cached --quiet || git commit -m 'Add RisingStars-v81.apk to old-versions'
+          git push
