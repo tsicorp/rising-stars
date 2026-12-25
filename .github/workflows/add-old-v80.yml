@@ -1,0 +1,18 @@
+name: Add v80 to old-versions
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download v80 and commit
+        run: |
+          mkdir -p old-versions
+          curl -L -f -o old-versions/RisingStars-v80.apk https://github.com/tsicorp/rising-stars/releases/download/v80.0/RisingStars-v80.apk
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add old-versions/RisingStars-v80.apk
+          git commit -m "Add v80 to old-versions" || exit 0
+          git push
